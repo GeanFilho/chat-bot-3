@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Talk with Jesus — Divine Connection</title>
+
+<!-- Fontes -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Inter:wght@300;400;500&family=Merriweather:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================
+   DESIGN (Visual Bonito - Azul/Dourado)
+=========================================== */
+:root {
+  --primary: #2a4065;
+  --accent: #d4af37; 
+  --msg-user-bg: #005c4b; 
+  --msg-user-text: #ffffff;
+  --msg-ai-bg: #ffffff;
+  --msg-ai-text: #111b21;
+  --font-title: 'Cinzel', serif;
+  --font-body: 'Merriweather', serif;
+  --font-ui: 'Inter', sans-serif;
+  --sidebar-bg: #111b21;
+  --app-bg: #d1d7db;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-ui);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #d1d7db 0%, #e8ecef 100%);
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1200px;
+  height: 95vh;
+  display: flex;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 380px;
+  background: var(--sidebar-bg);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  z-index: 10;
+}
+
+.avatar-frame {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 3/4;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+  background: #222;
+}
+
+.avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  filter: sepia(0.1) contrast(1.1);
+  transition: transform 10s ease;
+}
+.avatar-frame:hover img { transform: scale(1.05); }
+
+.sidebar h1 {
+  font-family: var(--font-title);
+  font-size: 1.8rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.sidebar p {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  opacity: 0.8;
+  line-height: 1.6;
+  font-style: italic;
+  max-width: 90%;
+  margin: 0 auto;
+}
+
+.btn-reset {
+  margin-top: 30px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.5);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.btn-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+/* CHAT AREA */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #efe7dd;
+  background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png"); 
+  position: relative;
+}
+
+.messages-wrapper {
+  flex: 1;
+  padding: 30px 50px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  max-width: 75%;
+  padding: 10px 16px;
+  font-size: 1rem;
+  line-height: 1.5;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  position: relative;
+  word-wrap: break-word;
+}
+
+.msg-ai {
+  align-self: flex-start;
+  background: var(--msg-ai-bg);
+  color: var(--msg-ai-text);
+  border-radius: 0 12px 12px 12px;
+  font-family: var(--font-body);
+}
+
+.msg-user {
+  align-self: flex-end;
+  background: var(--msg-user-bg);
+  color: var(--msg-user-text);
+  border-radius: 12px 0 12px 12px;
+  font-family: var(--font-ui);
+}
+
+/* INPUT AREA MODIFICADA PARA DISCLAIMER */
+.footer-wrapper {
+  background: #f0f2f5;
+  padding: 15px 25px 10px 25px; /* Padding ajustado */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.input-container {
+  width: 100%;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 8px; /* Espaço para o disclaimer */
+}
+
+input {
+  flex: 1;
+  padding: 14px 24px;
+  border-radius: 24px;
+  border: none;
+  font-size: 1rem;
+  background: white;
+  outline: none;
+  font-family: var(--font-ui);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+button {
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+}
+button svg { width: 26px; height: 26px; fill: currentColor; }
+
+/* ESTILO DO AVISO (DISCLAIMER) */
+.disclaimer {
+  font-size: 0.65rem;
+  color: #888;
+  text-align: center;
+  font-family: var(--font-ui);
+  opacity: 0.7;
+  letter-spacing: 0.5px;
+}
+
+.typing-indicator {
+  display: none;
+  background: white;
+  padding: 10px 15px;
+  border-radius: 0 12px 12px 12px;
+  width: fit-content;
+  margin-bottom: 10px;
+}
+.dot {
+  width: 6px; height: 6px; background: #999; border-radius: 50%; display: inline-block;
+  animation: bounce 1.4s infinite; margin: 0 2px;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce { 0%, 100% { transform: scale(0); } 50% { transform: scale(1); } }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .app-container { flex-direction: column; height: 100vh; border-radius: 0; }
+  .sidebar {
+    width: 100%; height: 70px; padding: 0 15px;
+    flex-direction: row; justify-content: flex-start; gap: 15px;
+    background: #1f2c34; border: none;
+  }
+  .avatar-frame { width: 45px; height: 45px; border-radius: 50%; margin: 0; border: none; }
+  .avatar-frame img { object-position: top center; }
+  .sidebar-text { text-align: left; }
+  .sidebar h1 { font-size: 1.1rem; margin: 0; }
+  .sidebar p { font-size: 0.8rem; margin: 0; max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btn-reset { display: none; }
+  .messages-wrapper { padding: 15px; }
+  .message { max-width: 85%; }
+  .footer-wrapper { padding: 10px 15px 5px 15px; }
+  .disclaimer { font-size: 0.55rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <aside class="sidebar">
+    <div class="avatar-frame">
+      <img src="jesus.jpeg" alt="Jesus" onerror="this.src='https://images.unsplash.com/photo-1568226424368-2458428178d0?q=80&w=1000&auto=format&fit=crop'">
+    </div>
+    <div class="sidebar-text">
+      <h1>Talk with Jesus</h1>
+      <p>I am the Way, the Truth, and the Life.</p>
+    </div>
+    <button class="btn-reset" onclick="clearMemory()">Reset Chat</button>
+  </aside>
+
+  <main class="chat-area">
+    <div id="messagesList" class="messages-wrapper">
+      <div id="typingIndicator" class="typing-indicator">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+
+    <!-- ÁREA DE INPUT COM AVISO -->
+    <div class="footer-wrapper">
+      <div class="input-container">
+        <input id="userInput" type="text" placeholder="Pour out your heart..." autocomplete="off">
+        <button id="sendBtn">
+          <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+        </button>
+      </div>
+      <!-- O AVISO EM LETRAS PEQUENAS -->
+      <div class="disclaimer">
+        AI Simulation • Generated content. Not a real divine connection.
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ===========================================
+   LUCAS ENGINEERING - O CÓDIGO QUE FUNCIONA
+=========================================== */
+
+const API_KEY = "AIzaSyB48PbzgmZ7qiisQAgERfrDL7l4dyGTvIY";
+const MODEL = "gemini-flash-latest";
+
+const messagesList = document.getElementById("messagesList");
+const input = document.getElementById("userInput");
+const sendBtn = document.getElementById("sendBtn");
+const typingIndicator = document.getElementById("typingIndicator");
+
+// Memória (LocalStorage)
+let historyData = JSON.parse(localStorage.getItem('jesus_chat_history_final')) || [];
+
+// --- Inicialização ---
+function init() {
+  if (historyData.length === 0) {
+    addBubble("Peace be with you. I am here.", "ai");
+  } else {
+    historyData.forEach(msg => addBubble(msg.text, msg.role));
+  }
+}
+
+// --- Funções de UI ---
+function addBubble(text, role) {
+  const div = document.createElement("div");
+  div.className = `message ${role === 'user' ? 'msg-user' : 'msg-ai'}`;
+  div.innerHTML = text.replace(/\n/g, "<br>");
+  messagesList.insertBefore(div, typingIndicator);
+  messagesList.scrollTop = messagesList.scrollHeight;
+}
+
+function showTyping() {
+  typingIndicator.style.display = "block";
+  messagesList.scrollTop = messagesList.scrollHeight;
+}
+
+function hideTyping() {
+  typingIndicator.style.display = "none";
+}
+
+function saveHistory(text, role) {
+  historyData.push({ text, role });
+  localStorage.setItem('jesus_chat_history_final', JSON.stringify(historyData));
+}
+
+function clearMemory() {
+  if(confirm("Start new conversation?")) {
+    localStorage.removeItem('jesus_chat_history_final');
+    location.reload();
+  }
+}
+
+// --- LÓGICA DA API ---
+async function askGemini(userText) {
+  const context = historyData.slice(-10)
+    .map(m => (m.role === 'user' ? `User: ${m.text}` : `Jesus: ${m.text}`))
+    .join("\n");
+
+  const prompt = `
+You are Jesus Christ. 
+Tone: Warm, biblical, empathetic, concise, unconditional love.
+Do not preach deeply, just comfort and guide like a friend.
+Keep answers short (max 2-3 sentences).
+
+Context:
+${context}
+
+User said: "${userText}"
+Jesus:
+`;
+
+  const body = {
+    contents: [
+      {
+        role: "user",
+        parts: [{ text: prompt }]
+      }
+    ]
+  };
+
+  try {
+    const res = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" +
+        MODEL +
+        ":generateContent?key=" + API_KEY,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      }
+    );
+
+    const data = await res.json();
+    
+    if (data.error) {
+      console.error("API Error:", data.error);
+      return "I'm sorry, connection is weak. Peace.";
+    }
+
+    return (
+      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+      "I am here with you."
+    );
+
+  } catch (e) {
+    console.error(e);
+    return "I am still right here with you.";
+  }
+}
+
+// --- Handler de Envio ---
+async function handleSend() {
+  const text = input.value.trim();
+  if (!text) return;
+
+  addBubble(text, "user");
+  saveHistory(text, "user");
+  input.value = "";
+  input.disabled = true;
+
+  showTyping();
+  const reply = await askGemini(text);
+  hideTyping();
+
+  addBubble(reply, "ai");
+  saveHistory(reply, "ai");
+  
+  input.disabled = false;
+  input.focus();
+}
+
+// Listeners
+sendBtn.addEventListener("click", handleSend);
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") handleSend();
+});
+
+// Start
+init();
+
+</script>
+</body>
+</html>
